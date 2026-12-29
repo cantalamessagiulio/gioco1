@@ -58,36 +58,48 @@ namespace gioco1
                     break;
             }
 
-            int[] casellax2 = new int[] {247,292,337,382,427,472,517,562,607,652,697,742,742,742,742,742,742,742,742,697,652,607,562,517,472,427,382,337,292,247};
-            int[] casellay2 = new int[] {387,387,387,387,387,387,387,387,387,387,387,387,302,257,212,167,122,77,77,77,77,77,77,77,77,77,77,77,77};
-            
+            int[] casellax2 = new int[] {247,292,337,382,427,472,517,562,607,652,697,742,742,742,742,742,742,742,742,697,652,607,562,517,472,427,382,337,292,247,247,247,247,247,247,292,337,382,427,472,517,562,607,607,607,607};
+            int[] casellay2 = new int[] {387,387,387,387,387,387,387,387,387,387,387,387,342,297,252,207,162,117,72,72,72,72,72,72,72,72,72,72,72,117,162,207,252,297,297,297,297,297,297,297,297,297,297,252,207,162};
+            int[] casellax1 = new int[] {263,308,353,398,443,488,533,578,623,668,713,758,758,758,758,758,758,758,758,713,668,623,578,533,488,443,398,353,308,263,263,263,263,263,263,308,353,398,443,488,533,578,623,623,623,623};
+            int[] casellay1 = new int[] {403,403,403,403,403,403,403,403,403,403,403,403,358,313,268,223,178,133,88,88,88,88,88,88,88,88,88,88,88,133,178,223,268,313,313,313,313,313,313,313,313,313,313,268,223,178};
             lbl_risultato.Text = Convert.ToString(risultato);
-            int passo = 45 * risultato;
             int nuovaX;
             int nuovaY;
             ;
             if(turno==1)
             {
-                 nuovaY = pct_cavaliere.Top;
-                 nuovaX = pct_cavaliere.Left + passo;
-                if (nuovaX + pct_cavaliere.Width <= 754)
+                casella1 = casella1 + risultato;
+                if (casella1 < 47)
                 {
-                    pct_cavaliere.Left = nuovaX;
-                
+                    nuovaX = casellax1[casella1];
+                    nuovaY = casellay1[casella1];
                 }
                 else
                 {
-                    pct_cavaliere.Left = 754;
-                    nuovaY = nuovaY - passo;
-                    pct_cavaliere.Top = nuovaY;
+                    casella1 = 46;
+                    nuovaX = casellax1[casella1];
+                    nuovaY = casellay1[casella1];
                 }
+
+                pct_cavaliere1.Left = nuovaX;
+                pct_cavaliere1.Top = nuovaY;
             }
             else if(turno==2)
             {
                 casella2 = casella2 + risultato;
-                nuovaX = casellax2[casella2];
-                nuovaY = casellay2[casella2];
-                pct_cavaliere2.Left = nuovaX;
+                if (casella2 < 47)
+                {
+                    nuovaX = casellax2[casella2];
+                    nuovaY = casellay2[casella2];
+                }
+                else
+                {
+                    casella2 = 46;
+                    nuovaX = casellax2[casella2];
+                    nuovaY = casellay2[casella2];
+                }
+
+                    pct_cavaliere2.Left = nuovaX;
                 pct_cavaliere2.Top = nuovaY;
             }
          
